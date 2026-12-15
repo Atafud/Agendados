@@ -87,7 +87,7 @@ class AgendaModel extends ChangeNotifier {
 
   /// Simula la llegada del aviso de una actividad (sustituye a la notificación
   /// real del sistema en esta v1).
-  void raiseReminder(Activity a) { a.raised = true; notifyListeners(); }
+  void raiseReminder(Activity a) { a.raised = true; a.acknowledged = false; notifyListeners(); }
 
   void snooze(Activity a, int minutes) {
     final t = a.when.add(Duration(minutes: minutes));
